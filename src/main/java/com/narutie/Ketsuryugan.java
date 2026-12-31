@@ -32,6 +32,7 @@ public final class Ketsuryugan {
             case 6 -> lake(p);
             case 7 -> { return control(p); }
             case 8 -> bloodSense(p);
+            case Eye.SLOT_MOONFALL -> dragonStorm(p);
             default -> { return false; }
         }
         return true;
@@ -95,10 +96,39 @@ public final class Ketsuryugan {
     // X: самонаводящийся дракон крови
     private static void dragon(ServerPlayer p) {
         Util.sound(p, "dragon", 2.0F, 1.0F);
+        launchDragon(p, p.getEyePosition(), p.getLookAngle(), Util.lookTarget(p, 48));
+    }
+
+    // Shift+X: восемь драконов вырываются из кровавого кольца и ищут каждый свою цель
+    private static void dragonStorm(ServerPlayer p) {
+        Util.sound(p, "blood_storm", 3.0F, 1.0F);
         ServerLevel level = p.serverLevel();
-        LivingEntity first = Util.lookTarget(p, 48);
-        Vec3[] pos = {p.getEyePosition()};
-        Vec3[] dir = {p.getLookAngle()};
+        List<LivingEntity> targets = Util.around(p, p.position(), 32).stream()
+                .filter(e -> e instanceof net.minecraft.world.entity.monster.Enemy
+                        || e instanceof net.minecraft.world.entity.player.Player)
+                .toList();
+        p.displayClientMessage(Component.literal("Кровавая буря!"), true);
+        Tasks.add(p, 24, age -> {
+            double a = Math.PI * 2 * (age / 3) / 8;
+            Vec3 out = new Vec3(Math.cos(a), 0, Math.sin(a));
+            for (int i = 0; i < 40; i++) {
+                double r = Math.PI * 2 * i / 40;
+                Util.particles(level, Util.dust(BLOOD, 2F),
+                        p.position().add(Math.cos(r) * 3, 0.2, Math.sin(r) * 3), 1, 0, 0, 0, 0);
+            }
+            if (age % 3 == 0) {
+                LivingEntity target = targets.isEmpty() ? null : targets.get((age / 3) % targets.size());
+                launchDragon(p, p.position().add(out.scale(3)).add(0, 0.5, 0),
+                        out.add(0, 1.2, 0).normalize(), target);
+            }
+            return true;
+        });
+    }
+
+    private static void launchDragon(ServerPlayer p, Vec3 start, Vec3 direction, LivingEntity first) {
+        ServerLevel level = p.serverLevel();
+        Vec3[] pos = {start};
+        Vec3[] dir = {direction};
         Tasks.add(p, 60, age -> {
             if (first != null && first.isAlive()) {
                 Vec3 want = first.getBoundingBox().getCenter().subtract(pos[0]).normalize();

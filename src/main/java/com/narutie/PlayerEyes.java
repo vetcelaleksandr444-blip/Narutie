@@ -18,6 +18,7 @@ public final class PlayerEyes {
         public boolean chakraMode;
         public boolean bloodMode;
         public boolean orbs;
+        public boolean destField;
         public final long[] readyAt = new long[Eye.SLOTS * Eye.values().length];
     }
 
@@ -75,6 +76,7 @@ public final class PlayerEyes {
             case TENSEIGAN -> "tensei_activate";
             case KETSURYUGAN -> "ketsu_activate";
             case KOKUGAN -> "koku_activate";
+            case DESTRUCTION -> "dest_activate";
         }, 1.0F, 1.0F);
         Util.particles(p.serverLevel(), new DustParticleOptions(Util.rgb(eye.color), 1.5F),
                 p.position().add(0, 1.5, 0), 60, 0.6, 0.6, 0.6, 0.1);
@@ -112,6 +114,9 @@ public final class PlayerEyes {
         data(p).remove("narutieMaxStage");
         data(p).remove("narutieKills");
         data(p).remove("narutiePocket");
+        data(p).remove("narutieForm");
+        data(p).remove("narutieMaxForm");
+        data(p).remove("narutieDestKills");
         data(p).remove("narutieVillagers");
         sync(p);
     }
@@ -121,6 +126,7 @@ public final class PlayerEyes {
         s.chakraMode = false;
         s.bloodMode = false;
         s.orbs = false;
+        s.destField = false;
         Micro.set(p, false);
         setFlight(p, false);
     }
@@ -152,7 +158,8 @@ public final class PlayerEyes {
         Eye eye = current(p);
         for (int i = 0; i < Eye.SLOTS; i++) left[i] = (int) Math.max(0, s.readyAt[eye.ordinal() * Eye.SLOTS + i] - now);
         Net.sendSync(p, mask(p), eye.ordinal(), isOn(p), left,
-                Kokugan.stage(p), Kokugan.maxStage(p), Kokugan.pocketSize(p),
+                eye == Eye.DESTRUCTION ? Destruction.form(p) : Kokugan.stage(p),
+                eye == Eye.DESTRUCTION ? Destruction.maxForm(p) : Kokugan.maxStage(p), Kokugan.pocketSize(p),
                 MoonAwakening.kills(p));
     }
 }

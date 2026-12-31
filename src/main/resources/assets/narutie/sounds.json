@@ -196,5 +196,71 @@
     "sounds": [
       "narutie:release"
     ]
+  },
+  "dest_activate": {
+    "category": "player",
+    "sounds": [
+      "narutie:dest_activate"
+    ]
+  },
+  "dest_gaze": {
+    "category": "player",
+    "sounds": [
+      "narutie:dest_gaze"
+    ]
+  },
+  "dest_sleep": {
+    "category": "player",
+    "sounds": [
+      "narutie:dest_sleep"
+    ]
+  },
+  "dest_nullify": {
+    "category": "player",
+    "sounds": [
+      "narutie:dest_nullify"
+    ]
+  },
+  "dest_field": {
+    "category": "player",
+    "sounds": [
+      "narutie:dest_field"
+    ]
+  },
+  "dest_matter": {
+    "category": "player",
+    "sounds": [
+      "narutie:dest_matter"
+    ]
+  },
+  "dest_form": {
+    "category": "player",
+    "sounds": [
+      "narutie:dest_form"
+    ]
+  },
+  "dest_break": {
+    "category": "player",
+    "sounds": [
+      "narutie:dest_break"
+    ]
+  },
+  "dest_erase": {
+    "category": "player",
+    "sounds": [
+      "narutie:dest_erase"
+    ]
+  },
+  "dest_apocalypse": {
+    "category": "player",
+    "sounds": [
+      "narutie:dest_apocalypse"
+    ]
+  },
+  "blood_storm": {
+    "category": "player",
+    "sounds": [
+      "narutie:blood_storm"
+    ]
   }
 }

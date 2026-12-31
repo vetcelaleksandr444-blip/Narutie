@@ -17,7 +17,7 @@ public final class Net {
     private Net() {}
 
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(Narutie.ID, "main"), () -> "3", "3"::equals, "3"::equals);
+            new ResourceLocation(Narutie.ID, "main"), () -> "4", "4"::equals, "4"::equals);
 
     /** Клиент -> сервер: использовать скилл 0..8. */
     public record Skill(int index, boolean shift) {}

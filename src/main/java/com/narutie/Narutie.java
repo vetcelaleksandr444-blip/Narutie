@@ -33,6 +33,9 @@ public class Narutie {
     public static final RegistryObject<Item> KARMA_SEAL =
             ITEMS.register("karma_seal", () -> new AwakenItem(Eye.KOKUGAN));
 
+    public static final RegistryObject<Item> DESTRUCTION_SHARD =
+            ITEMS.register("destruction_shard", () -> new AwakenItem(Eye.DESTRUCTION));
+
     private static final DeferredRegister<EntityType<?>> ENTITIES =
             DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
     public static final RegistryObject<EntityType<CubeEntity>> CUBE = ENTITIES.register("daikoku_cube",
@@ -48,7 +51,9 @@ public class Narutie {
         for (String name : new String[]{"tensei_activate", "ketsu_activate", "awaken", "pull", "push", "meteor",
                 "impact", "chakra", "orbs", "sword", "ring", "cage", "sense", "restore", "puppet", "bullet",
                 "genjutsu", "dragon", "blood_mode", "boil", "spikes", "lake", "control", "blood_sense",
-                "koku_activate", "wheel_click", "compress", "micro_in", "micro_out", "rods", "cube_summon", "cube_fall", "release"}) {
+                "koku_activate", "wheel_click", "compress", "micro_in", "micro_out", "rods", "cube_summon", "cube_fall", "release",
+                "dest_activate", "dest_gaze", "dest_sleep", "dest_nullify", "dest_field", "dest_matter", "dest_form",
+                "dest_break", "dest_erase", "dest_apocalypse", "blood_storm"}) {
             SOUND_MAP.put(name, SOUNDS.register(name,
                     () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ID, name))));
         }
@@ -72,6 +77,7 @@ public class Narutie {
             event.accept(HAMURA_CRYSTAL.get());
             event.accept(BLOOD_SCROLL.get());
             event.accept(KARMA_SEAL.get());
+            event.accept(DESTRUCTION_SHARD.get());
         }
     }
 }

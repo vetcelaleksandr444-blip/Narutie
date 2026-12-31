@@ -21,6 +21,8 @@ public final class Skills {
             if (key == 2) slot = Eye.SLOT_MOONFALL;       // Shift+X
             else if (key == 4) slot = Eye.SLOT_RESTORE;   // Shift+V
             else if (key == 8) slot = Eye.SLOT_PUPPETS;   // Shift+I
+        } else if (eye == Eye.KETSURYUGAN && shift && key == 2) {
+            slot = Eye.SLOT_MOONFALL;                     // Shift+X: буря драконов
         }
 
         PlayerEyes.State state = PlayerEyes.state(p);
@@ -32,6 +34,7 @@ public final class Skills {
             case TENSEIGAN -> Tenseigan.use(p, slot);
             case KETSURYUGAN -> Ketsuryugan.use(p, slot);
             case KOKUGAN -> Kokugan.use(p, slot);
+            case DESTRUCTION -> Destruction.use(p, slot);
         };
         if (used) {
             int cooldown = eye.cooldownTicks(slot);

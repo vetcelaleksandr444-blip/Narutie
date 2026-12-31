@@ -21,6 +21,10 @@ public final class Overlay {
 
     /** У Кокугана своя картинка на каждую стадию колеса. */
     static ResourceLocation texture(Eye eye, int stage) {
+        if (eye == Eye.DESTRUCTION) {
+            int form = ClientState.eye == Eye.DESTRUCTION ? Math.max(1, Math.min(4, stage)) : 1;
+            return new ResourceLocation(Narutie.ID, "textures/gui/destruction_" + form + ".png");
+        }
         return eye == Eye.KOKUGAN
                 ? new ResourceLocation(Narutie.ID, "textures/gui/kokugan_" + Math.max(1, Math.min(8, stage)) + ".png")
                 : texture(eye);
@@ -95,10 +99,16 @@ public final class Overlay {
             g.drawString(font, "Стадия " + ClientState.stage + "/" + ClientState.maxStage
                     + "  Карман: " + ClientState.pocket, 4, y + 70, eye.color);
         }
+        if (eye == Eye.DESTRUCTION) {
+            g.drawString(font, "Форма " + ClientState.stage + "/" + ClientState.maxStage, 4, y + 103, eye.color);
+        }
         for (int i = 0; i < Eye.SKILLS; i++) {
             if (eye.skills[i].isEmpty()) continue;
             line(g, font, ClientSetup.SKILL_KEYS[i].getTranslatedKeyMessage().getString(),
                     eye.skills[i], ClientState.cooldowns[i], y + 4 + i * 11);
+        }
+        if (eye == Eye.KETSURYUGAN) {
+            line(g, font, "⇧X", "Буря драконов", ClientState.cooldowns[Eye.SLOT_MOONFALL], y + 108);
         }
         if (eye == Eye.TENSEIGAN) {
             line(g, font, "⇧X", ClientState.villagers >= MoonAwakening.NEEDED ? "Пробуждённая Луна" : "Падение Луны", ClientState.cooldowns[Eye.SLOT_MOONFALL], y + 108);

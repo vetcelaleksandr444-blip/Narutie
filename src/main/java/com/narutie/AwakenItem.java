@@ -60,6 +60,7 @@ public class AwakenItem extends Item {
             case TENSEIGAN -> "Ночью под луной пробуждает Тенсейган";
             case KETSURYUGAN -> "На грани смерти пробуждает Кэцурюган";
             case KOKUGAN -> "Печать кармы: пробуждает Кокуган";
+            case DESTRUCTION -> "Пробуждает Волшебные глаза разрушения";
         }).withStyle(ChatFormatting.GRAY));
     }
 }

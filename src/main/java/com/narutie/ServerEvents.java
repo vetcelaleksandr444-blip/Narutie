@@ -32,6 +32,7 @@ public final class ServerEvents {
         if (s.chakraMode) Tenseigan.chakraTick(p);
         if (s.orbs) Tenseigan.orbsTick(p);
         if (s.bloodMode) Ketsuryugan.bloodModeTick(p);
+        if (s.destField) Destruction.fieldTick(p);
         if (PlayerEyes.current(p) == Eye.KOKUGAN) Kokugan.tick(p);
     }
 
@@ -111,6 +112,11 @@ public final class ServerEvents {
             MoonAwakening.set(player(ctx.getSource()), MoonAwakening.NEEDED);
             return 1;
         }));
+        root.then(Commands.literal("form").then(Commands.argument("n", IntegerArgumentType.integer(1, 4))
+                .executes(ctx -> {
+                    Destruction.setForm(player(ctx.getSource()), IntegerArgumentType.getInteger(ctx, "n"));
+                    return 1;
+                })));
         root.then(Commands.literal("stage").then(Commands.argument("n", IntegerArgumentType.integer(1, 8))
                 .executes(ctx -> {
                     Kokugan.setStage(player(ctx.getSource()), IntegerArgumentType.getInteger(ctx, "n"));
