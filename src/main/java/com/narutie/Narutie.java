@@ -1,0 +1,58 @@
+package com.narutie;
+
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Mod(Narutie.ID)
+public class Narutie {
+    public static final String ID = "narutie";
+
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ID);
+    private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ID);
+    private static final Map<String, RegistryObject<SoundEvent>> SOUND_MAP = new HashMap<>();
+
+    public static final RegistryObject<Item> HAMURA_CRYSTAL =
+            ITEMS.register("hamura_crystal", () -> new AwakenItem(Eye.TENSEIGAN));
+    public static final RegistryObject<Item> BLOOD_SCROLL =
+            ITEMS.register("blood_scroll", () -> new AwakenItem(Eye.KETSURYUGAN));
+
+    static {
+        for (String name : new String[]{"tensei_activate", "ketsu_activate", "awaken", "pull", "push", "meteor",
+                "impact", "chakra", "orbs", "sword", "ring", "cage", "sense", "restore", "puppet", "bullet",
+                "genjutsu", "dragon", "blood_mode", "boil", "spikes", "lake", "control", "blood_sense"}) {
+            SOUND_MAP.put(name, SOUNDS.register(name,
+                    () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ID, name))));
+        }
+    }
+
+    public static SoundEvent sound(String name) {
+        return SOUND_MAP.get(name).get();
+    }
+
+    public Narutie() {
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        ITEMS.register(bus);
+        SOUNDS.register(bus);
+        bus.addListener(this::addToTab);
+        Net.register();
+    }
+
+    private void addToTab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(HAMURA_CRYSTAL.get());
+            event.accept(BLOOD_SCROLL.get());
+        }
+    }
+}

@@ -1,0 +1,47 @@
+package com.narutie;
+
+/** Оба глаза и названия их скиллов. Порядок скиллов = кнопки R Z X C V H J U I. */
+public enum Eye {
+    TENSEIGAN("tenseigan", "Тенсейган", 0x8FE8FF,
+            new String[]{"Притяжение", "Отталкивание", "Метеоры с орбиты", "Режим чакры", "Шары Поиска Истины",
+                    "Золотой меч", "Гинрин Тенсейхо", "Клетка из шаров", "Сенсорика"},
+            new int[]{4, 6, 20, 2, 2, 25, 15, 14, 12}),
+    KETSURYUGAN("ketsuryugan", "Кэцурюган", 0xE0485F,
+            new String[]{"Кровавая пуля", "Гендзюцу", "Дракон крови", "Кровавый режим", "Кипящая кровь",
+                    "Кровавые шипы", "Озеро крови", "Подчинение", "Чутьё крови"},
+            new int[]{1, 10, 12, 2, 14, 8, 25, 20, 10});
+
+    public static final int SKILLS = 9;
+    /** Вторые скиллы Тенсейгана на Shift: слоты 9, 10, 11. */
+    public static final int SLOT_MOONFALL = 9, SLOT_RESTORE = 10, SLOT_PUPPETS = 11;
+    public static final int SLOTS = 12;
+
+    public final String id;
+    public final String title;
+    public final int color;
+    public final String[] skills;
+    private final int[] cooldownSeconds;
+
+    Eye(String id, String title, int color, String[] skills, int[] cooldownSeconds) {
+        this.id = id;
+        this.title = title;
+        this.color = color;
+        this.skills = skills;
+        this.cooldownSeconds = cooldownSeconds;
+    }
+
+    public int bit() {
+        return 1 << ordinal();
+    }
+
+    public int cooldownTicks(int slot) {
+        if (slot == SLOT_MOONFALL) return 60 * 20;
+        if (slot == SLOT_RESTORE) return 10 * 20;
+        if (slot == SLOT_PUPPETS) return 45 * 20;
+        return cooldownSeconds[slot] * 20;
+    }
+
+    public static Eye byOrdinal(int i) {
+        return i >= 0 && i < values().length ? values()[i] : TENSEIGAN;
+    }
+}

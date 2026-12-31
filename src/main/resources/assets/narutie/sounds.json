@@ -1,0 +1,146 @@
+{
+  "tensei_activate": {
+    "category": "player",
+    "sounds": [
+      "narutie:tensei_activate"
+    ]
+  },
+  "ketsu_activate": {
+    "category": "player",
+    "sounds": [
+      "narutie:ketsu_activate"
+    ]
+  },
+  "awaken": {
+    "category": "player",
+    "sounds": [
+      "narutie:awaken"
+    ]
+  },
+  "pull": {
+    "category": "player",
+    "sounds": [
+      "narutie:pull"
+    ]
+  },
+  "push": {
+    "category": "player",
+    "sounds": [
+      "narutie:push"
+    ]
+  },
+  "meteor": {
+    "category": "player",
+    "sounds": [
+      "narutie:meteor"
+    ]
+  },
+  "impact": {
+    "category": "player",
+    "sounds": [
+      "narutie:impact"
+    ]
+  },
+  "chakra": {
+    "category": "player",
+    "sounds": [
+      "narutie:chakra"
+    ]
+  },
+  "orbs": {
+    "category": "player",
+    "sounds": [
+      "narutie:orbs"
+    ]
+  },
+  "sword": {
+    "category": "player",
+    "sounds": [
+      "narutie:sword"
+    ]
+  },
+  "ring": {
+    "category": "player",
+    "sounds": [
+      "narutie:ring"
+    ]
+  },
+  "cage": {
+    "category": "player",
+    "sounds": [
+      "narutie:cage"
+    ]
+  },
+  "sense": {
+    "category": "player",
+    "sounds": [
+      "narutie:sense"
+    ]
+  },
+  "restore": {
+    "category": "player",
+    "sounds": [
+      "narutie:restore"
+    ]
+  },
+  "puppet": {
+    "category": "player",
+    "sounds": [
+      "narutie:puppet"
+    ]
+  },
+  "bullet": {
+    "category": "player",
+    "sounds": [
+      "narutie:bullet"
+    ]
+  },
+  "genjutsu": {
+    "category": "player",
+    "sounds": [
+      "narutie:genjutsu"
+    ]
+  },
+  "dragon": {
+    "category": "player",
+    "sounds": [
+      "narutie:dragon"
+    ]
+  },
+  "blood_mode": {
+    "category": "player",
+    "sounds": [
+      "narutie:blood_mode"
+    ]
+  },
+  "boil": {
+    "category": "player",
+    "sounds": [
+      "narutie:boil"
+    ]
+  },
+  "spikes": {
+    "category": "player",
+    "sounds": [
+      "narutie:spikes"
+    ]
+  },
+  "lake": {
+    "category": "player",
+    "sounds": [
+      "narutie:lake"
+    ]
+  },
+  "control": {
+    "category": "player",
+    "sounds": [
+      "narutie:control"
+    ]
+  },
+  "blood_sense": {
+    "category": "player",
+    "sounds": [
+      "narutie:blood_sense"
+    ]
+  }
+}
