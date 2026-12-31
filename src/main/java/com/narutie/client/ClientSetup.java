@@ -5,6 +5,7 @@ import com.narutie.Eye;
 import com.narutie.Narutie;
 import net.minecraft.client.KeyMapping;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.settings.KeyConflictContext;
@@ -38,6 +39,11 @@ public final class ClientSetup {
     public static void keys(RegisterKeyMappingsEvent event) {
         for (KeyMapping key : SKILL_KEYS) event.register(key);
         event.register(EYE_KEY);
+    }
+
+    @SubscribeEvent
+    public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(Narutie.CUBE.get(), CubeRenderer::new);
     }
 
     @SubscribeEvent

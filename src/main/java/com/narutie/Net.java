@@ -17,13 +17,15 @@ public final class Net {
     private Net() {}
 
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(Narutie.ID, "main"), () -> "1", "1"::equals, "1"::equals);
+            new ResourceLocation(Narutie.ID, "main"), () -> "2", "2"::equals, "2"::equals);
 
     /** Клиент -> сервер: использовать скилл 0..8. */
     public record Skill(int index, boolean shift) {}
     /** Клиент -> сервер: -1 вкл/выкл, иначе выбрать глаз. */
     public record Select(int eye) {}
-    public record Sync(int mask, int eye, boolean on, int[] cooldowns) {}
+    public record Sync(int mask, int eye, boolean on, int[] cooldowns, int stage, int maxStage, int pocket) {}
+    public record Micro(java.util.UUID player, boolean on) {}
+    public record Zoom() {}
     public record Activate(int eye) {}
 
     public static void register() {
@@ -44,8 +46,11 @@ public final class Net {
                     b.writeVarInt(m.eye());
                     b.writeBoolean(m.on());
                     b.writeVarIntArray(m.cooldowns());
+                    b.writeVarInt(m.stage());
+                    b.writeVarInt(m.maxStage());
+                    b.writeVarInt(m.pocket());
                 },
-                (FriendlyByteBuf b) -> new Sync(b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readVarIntArray()),
+                (FriendlyByteBuf b) -> new Sync(b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readVarIntArray(), b.readVarInt(), b.readVarInt(), b.readVarInt()),
                 (m, ctx) -> {
                     ctx.get().enqueueWork(() ->
                             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientState.sync(m)));
@@ -57,6 +62,22 @@ public final class Net {
                 (m, ctx) -> {
                     ctx.get().enqueueWork(() ->
                             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientState.activate(m.eye())));
+                    ctx.get().setPacketHandled(true);
+                });
+        CHANNEL.registerMessage(4, Micro.class,
+                (m, b) -> { b.writeUUID(m.player()); b.writeBoolean(m.on()); },
+                b -> new Micro(b.readUUID(), b.readBoolean()),
+                (m, ctx) -> {
+                    ctx.get().enqueueWork(() ->
+                            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientState.micro(m)));
+                    ctx.get().setPacketHandled(true);
+                });
+        CHANNEL.registerMessage(5, Zoom.class,
+                (m, b) -> {},
+                b -> new Zoom(),
+                (m, ctx) -> {
+                    ctx.get().enqueueWork(() ->
+                            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientState.zoom()));
                     ctx.get().setPacketHandled(true);
                 });
     }
@@ -77,8 +98,21 @@ public final class Net {
         CHANNEL.sendToServer(message);
     }
 
-    public static void sendSync(ServerPlayer p, int mask, int eye, boolean on, int[] cooldowns) {
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Sync(mask, eye, on, cooldowns));
+    public static void sendMicro(java.util.UUID id, boolean on) {
+        CHANNEL.send(PacketDistributor.ALL.noArg(), new Micro(id, on));
+    }
+
+    public static void sendMicroTo(ServerPlayer viewer, java.util.UUID id) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> viewer), new Micro(id, true));
+    }
+
+    public static void sendZoom(ServerPlayer p) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Zoom());
+    }
+
+    public static void sendSync(ServerPlayer p, int mask, int eye, boolean on, int[] cooldowns,
+                                int stage, int maxStage, int pocket) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Sync(mask, eye, on, cooldowns, stage, maxStage, pocket));
     }
 
     public static void sendActivate(ServerPlayer p, Eye eye) {

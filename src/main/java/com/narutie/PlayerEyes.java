@@ -18,7 +18,7 @@ public final class PlayerEyes {
         public boolean chakraMode;
         public boolean bloodMode;
         public boolean orbs;
-        public final long[] readyAt = new long[Eye.SLOTS * 2];
+        public final long[] readyAt = new long[Eye.SLOTS * Eye.values().length];
     }
 
     private static final Map<UUID, State> STATES = new HashMap<>();
@@ -36,7 +36,7 @@ public final class PlayerEyes {
     }
 
     // PlayerPersisted переживает смерть игрока
-    private static CompoundTag data(ServerPlayer player) {
+    static CompoundTag data(ServerPlayer player) {
         CompoundTag root = player.getPersistentData();
         if (!root.contains(Player.PERSISTED_NBT_TAG)) root.put(Player.PERSISTED_NBT_TAG, new CompoundTag());
         return root.getCompound(Player.PERSISTED_NBT_TAG);
@@ -71,7 +71,11 @@ public final class PlayerEyes {
         endModes(p);
         data(p).putInt("narutieCurrent", eye.ordinal());
         data(p).putBoolean("narutieOn", true);
-        Util.sound(p, eye == Eye.TENSEIGAN ? "tensei_activate" : "ketsu_activate", 1.0F, 1.0F);
+        Util.sound(p, switch (eye) {
+            case TENSEIGAN -> "tensei_activate";
+            case KETSURYUGAN -> "ketsu_activate";
+            case KOKUGAN -> "koku_activate";
+        }, 1.0F, 1.0F);
         Util.particles(p.serverLevel(), new DustParticleOptions(Util.rgb(eye.color), 1.5F),
                 p.position().add(0, 1.5, 0), 60, 0.6, 0.6, 0.6, 0.1);
         Net.sendActivate(p, eye);
@@ -90,7 +94,11 @@ public final class PlayerEyes {
             sync(p);
         } else {
             Eye eye = current(p);
-            if (!has(p, eye)) eye = has(p, Eye.TENSEIGAN) ? Eye.TENSEIGAN : Eye.KETSURYUGAN;
+            if (!has(p, eye)) {
+                for (Eye other : Eye.values()) {
+                    if (has(p, other)) { eye = other; break; }
+                }
+            }
             activate(p, eye);
         }
     }
@@ -100,6 +108,10 @@ public final class PlayerEyes {
         data(p).remove("narutieEyes");
         data(p).remove("narutieOn");
         data(p).remove("narutieCurrent");
+        data(p).remove("narutieStage");
+        data(p).remove("narutieMaxStage");
+        data(p).remove("narutieKills");
+        data(p).remove("narutiePocket");
         sync(p);
     }
 
@@ -108,6 +120,7 @@ public final class PlayerEyes {
         s.chakraMode = false;
         s.bloodMode = false;
         s.orbs = false;
+        Micro.set(p, false);
         setFlight(p, false);
     }
 
@@ -137,6 +150,7 @@ public final class PlayerEyes {
         int[] left = new int[Eye.SLOTS];
         Eye eye = current(p);
         for (int i = 0; i < Eye.SLOTS; i++) left[i] = (int) Math.max(0, s.readyAt[eye.ordinal() * Eye.SLOTS + i] - now);
-        Net.sendSync(p, mask(p), eye.ordinal(), isOn(p), left);
+        Net.sendSync(p, mask(p), eye.ordinal(), isOn(p), left,
+                Kokugan.stage(p), Kokugan.maxStage(p), Kokugan.pocketSize(p));
     }
 }

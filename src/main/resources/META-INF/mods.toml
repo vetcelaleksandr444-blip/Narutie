@@ -4,10 +4,10 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="narutie"
-version="1.0.0"
+version="1.1.0"
 displayName="Narutie"
 logoFile="logo.png"
-description="Тенсейган и Кэцурюган в Minecraft"
+description="Тенсейган, Кэцурюган и Кокуган в Minecraft"
 
 [[dependencies.narutie]]
 modId="forge"

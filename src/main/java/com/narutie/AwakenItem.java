@@ -39,7 +39,7 @@ public class AwakenItem extends Item {
                     say(player, "Нужна луна: используй ночью под открытым небом");
                     return InteractionResultHolder.fail(stack);
                 }
-            } else if (player.getHealth() > 6.0F) {
+            } else if (eye == Eye.KETSURYUGAN && player.getHealth() > 6.0F) {
                 say(player, "Кровь молчит... Нужно быть на грани смерти (3 сердца или меньше)");
                 return InteractionResultHolder.fail(stack);
             }
@@ -56,8 +56,10 @@ public class AwakenItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tip, TooltipFlag flag) {
-        tip.add(Component.literal(eye == Eye.TENSEIGAN
-                ? "Ночью под луной пробуждает Тенсейган"
-                : "На грани смерти пробуждает Кэцурюган").withStyle(ChatFormatting.GRAY));
+        tip.add(Component.literal(switch (eye) {
+            case TENSEIGAN -> "Ночью под луной пробуждает Тенсейган";
+            case KETSURYUGAN -> "На грани смерти пробуждает Кэцурюган";
+            case KOKUGAN -> "Печать кармы: пробуждает Кокуган";
+        }).withStyle(ChatFormatting.GRAY));
     }
 }

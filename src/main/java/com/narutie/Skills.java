@@ -13,7 +13,7 @@ public final class Skills {
             return;
         }
         Eye eye = PlayerEyes.current(p);
-        if (!PlayerEyes.has(p, eye)) return;
+        if (!PlayerEyes.has(p, eye) || eye.skills[key].isEmpty()) return;
 
         int slot = key;
         if (eye == Eye.TENSEIGAN && shift) {
@@ -28,9 +28,16 @@ public final class Skills {
         long now = p.server.getTickCount();
         if (state.readyAt[index] > now) return;
 
-        boolean used = eye == Eye.TENSEIGAN ? Tenseigan.use(p, slot) : Ketsuryugan.use(p, slot);
+        boolean used = switch (eye) {
+            case TENSEIGAN -> Tenseigan.use(p, slot);
+            case KETSURYUGAN -> Ketsuryugan.use(p, slot);
+            case KOKUGAN -> Kokugan.use(p, slot);
+        };
         if (used) {
-            state.readyAt[index] = now + eye.cooldownTicks(slot);
+            int cooldown = eye.cooldownTicks(slot);
+            // каждая стадия колеса ускоряет способности на 6%
+            if (eye == Eye.KOKUGAN) cooldown = Math.round(cooldown * (1F - 0.06F * (Kokugan.stage(p) - 1)));
+            state.readyAt[index] = now + cooldown;
             PlayerEyes.sync(p);
         }
     }

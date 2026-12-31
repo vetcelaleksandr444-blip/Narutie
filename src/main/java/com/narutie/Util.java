@@ -105,6 +105,13 @@ public final class Util {
         e.hurtMarked = true;
     }
 
+    public static boolean canBreak(ServerPlayer owner, ServerLevel level, BlockPos pos) {
+        if (!level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) || !level.mayInteract(owner, pos)) return false;
+        BlockState state = level.getBlockState(pos);
+        return !state.isAir() && !state.hasBlockEntity() && state.getFluidState().isEmpty()
+                && state.getDestroySpeed(level, pos) >= 0;
+    }
+
     /** Ломает блок и запоминает его для восстановления. */
     public static void breakBlock(ServerPlayer owner, ServerLevel level, BlockPos pos) {
         if (!level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING) || !level.mayInteract(owner, pos)) return;

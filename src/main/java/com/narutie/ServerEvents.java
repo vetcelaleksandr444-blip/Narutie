@@ -1,5 +1,6 @@
 package com.narutie;
 
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
@@ -31,6 +32,7 @@ public final class ServerEvents {
         if (s.chakraMode) Tenseigan.chakraTick(p);
         if (s.orbs) Tenseigan.orbsTick(p);
         if (s.bloodMode) Ketsuryugan.bloodModeTick(p);
+        if (PlayerEyes.current(p) == Eye.KOKUGAN) Kokugan.tick(p);
     }
 
     /** Кровавый режим лечит на четверть нанесённого урона. */
@@ -47,6 +49,7 @@ public final class ServerEvents {
         if (event.getEntity() instanceof ServerPlayer p) {
             PlayerEyes.setFlight(p, false);
             PlayerEyes.sync(p);
+            Micro.sendAllTo(p);
         }
     }
 
@@ -87,6 +90,7 @@ public final class ServerEvents {
         Tasks.clearAll();
         PlayerEyes.clearAll();
         Util.clearAll();
+        Micro.clearServer();
     }
 
     @SubscribeEvent
@@ -103,6 +107,11 @@ public final class ServerEvents {
             PlayerEyes.reset(player(ctx.getSource()));
             return 1;
         }));
+        root.then(Commands.literal("stage").then(Commands.argument("n", IntegerArgumentType.integer(1, 8))
+                .executes(ctx -> {
+                    Kokugan.setStage(player(ctx.getSource()), IntegerArgumentType.getInteger(ctx, "n"));
+                    return 1;
+                })));
         event.getDispatcher().register(root);
     }
 

@@ -18,11 +18,18 @@ public final class Overlay {
         return new ResourceLocation(Narutie.ID, "textures/gui/" + eye.id + ".png");
     }
 
+    /** У Кокугана своя картинка на каждую стадию колеса. */
+    static ResourceLocation texture(Eye eye, int stage) {
+        return eye == Eye.KOKUGAN
+                ? new ResourceLocation(Narutie.ID, "textures/gui/kokugan_" + Math.max(1, Math.min(8, stage)) + ".png")
+                : texture(eye);
+    }
+
     static void drawEye(GuiGraphics g, Eye eye, int cx, int cy, int size, float angle) {
         g.pose().pushPose();
         g.pose().translate(cx, cy, 0);
         g.pose().mulPose(Axis.ZP.rotationDegrees(angle));
-        g.blit(texture(eye), -size / 2, -size / 2, size, size, 0, 0, 256, 256, 256, 256);
+        g.blit(texture(eye, ClientState.stage), -size / 2, -size / 2, size, size, 0, 0, 256, 256, 256, 256);
         g.pose().popPose();
     }
 
@@ -48,11 +55,33 @@ public final class Overlay {
         int size = (int) (Math.min(width, height) * 0.55F * Math.min(1F, 0.3F + t / 10F));
         RenderSystem.enableBlend();
         g.setColor(1F, 1F, 1F, Math.max(0F, fade));
-        drawEye(g, eye, width / 2, height / 2, size, ease * 1440F);
+        float angle = ease * 1440F;
+        if (eye == Eye.KOKUGAN) {
+            // затемнение краёв и колесо, щёлкающее по одной спице
+            vignette(g, width, height, fade);
+            float step = t / 4F;
+            float snap = Math.min(1F, (step - (int) step) * 3F);
+            angle = Math.min(8F, (int) step + snap) * 45F;
+        }
+        drawEye(g, eye, width / 2, height / 2, size, angle);
         g.setColor(1F, 1F, 1F, 1F);
         RenderSystem.disableBlend();
         if (fade > 0.3F) {
             g.drawCenteredString(font, eye.title.toUpperCase(), width / 2, height / 2 + size / 2 + 8, eye.color);
+        }
+    }
+
+    private static void vignette(GuiGraphics g, int width, int height, float fade) {
+        int band = Math.min(width, height) / 3;
+        for (int i = 0; i < 16; i++) {
+            int a = (int) (26 * fade * (16 - i) / 16F) << 24;
+            int from = band * i / 16, to = band * (i + 1) / 16;
+            for (int layer = 0; layer < 4; layer++) {
+                g.fill(0, from, width, to, a);
+                g.fill(0, height - to, width, height - from, a);
+                g.fill(from, 0, to, height, a);
+                g.fill(width - to, 0, width - from, height, a);
+            }
         }
     }
 
@@ -61,7 +90,12 @@ public final class Overlay {
         int y = height / 2 - 70;
         drawEye(g, eye, 14, y - 10, 20, 0);
         g.drawString(font, eye.title, 28, y - 14, eye.color);
+        if (eye == Eye.KOKUGAN) {
+            g.drawString(font, "Стадия " + ClientState.stage + "/" + ClientState.maxStage
+                    + "  Карман: " + ClientState.pocket, 4, y + 70, eye.color);
+        }
         for (int i = 0; i < Eye.SKILLS; i++) {
+            if (eye.skills[i].isEmpty()) continue;
             line(g, font, ClientSetup.SKILL_KEYS[i].getTranslatedKeyMessage().getString(),
                     eye.skills[i], ClientState.cooldowns[i], y + 4 + i * 11);
         }

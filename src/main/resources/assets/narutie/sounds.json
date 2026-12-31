@@ -142,5 +142,59 @@
     "sounds": [
       "narutie:blood_sense"
     ]
+  },
+  "koku_activate": {
+    "category": "player",
+    "sounds": [
+      "narutie:koku_activate"
+    ]
+  },
+  "wheel_click": {
+    "category": "player",
+    "sounds": [
+      "narutie:wheel_click"
+    ]
+  },
+  "compress": {
+    "category": "player",
+    "sounds": [
+      "narutie:compress"
+    ]
+  },
+  "micro_in": {
+    "category": "player",
+    "sounds": [
+      "narutie:micro_in"
+    ]
+  },
+  "micro_out": {
+    "category": "player",
+    "sounds": [
+      "narutie:micro_out"
+    ]
+  },
+  "rods": {
+    "category": "player",
+    "sounds": [
+      "narutie:rods"
+    ]
+  },
+  "cube_summon": {
+    "category": "player",
+    "sounds": [
+      "narutie:cube_summon"
+    ]
+  },
+  "cube_fall": {
+    "category": "player",
+    "sounds": [
+      "narutie:cube_fall"
+    ]
+  },
+  "release": {
+    "category": "player",
+    "sounds": [
+      "narutie:release"
+    ]
   }
 }

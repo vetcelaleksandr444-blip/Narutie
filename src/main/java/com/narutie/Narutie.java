@@ -3,6 +3,8 @@ package com.narutie;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -28,10 +30,20 @@ public class Narutie {
     public static final RegistryObject<Item> BLOOD_SCROLL =
             ITEMS.register("blood_scroll", () -> new AwakenItem(Eye.KETSURYUGAN));
 
+    public static final RegistryObject<Item> KARMA_SEAL =
+            ITEMS.register("karma_seal", () -> new AwakenItem(Eye.KOKUGAN));
+
+    private static final DeferredRegister<EntityType<?>> ENTITIES =
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
+    public static final RegistryObject<EntityType<CubeEntity>> CUBE = ENTITIES.register("daikoku_cube",
+            () -> EntityType.Builder.<CubeEntity>of(CubeEntity::new, MobCategory.MISC)
+                    .sized(1F, 1F).clientTrackingRange(10).updateInterval(1).noSave().build("daikoku_cube"));
+
     static {
         for (String name : new String[]{"tensei_activate", "ketsu_activate", "awaken", "pull", "push", "meteor",
                 "impact", "chakra", "orbs", "sword", "ring", "cage", "sense", "restore", "puppet", "bullet",
-                "genjutsu", "dragon", "blood_mode", "boil", "spikes", "lake", "control", "blood_sense"}) {
+                "genjutsu", "dragon", "blood_mode", "boil", "spikes", "lake", "control", "blood_sense",
+                "koku_activate", "wheel_click", "compress", "micro_in", "micro_out", "rods", "cube_summon", "cube_fall", "release"}) {
             SOUND_MAP.put(name, SOUNDS.register(name,
                     () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ID, name))));
         }
@@ -45,6 +57,7 @@ public class Narutie {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(bus);
         SOUNDS.register(bus);
+        ENTITIES.register(bus);
         bus.addListener(this::addToTab);
         Net.register();
     }
@@ -53,6 +66,7 @@ public class Narutie {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(HAMURA_CRYSTAL.get());
             event.accept(BLOOD_SCROLL.get());
+            event.accept(KARMA_SEAL.get());
         }
     }
 }
