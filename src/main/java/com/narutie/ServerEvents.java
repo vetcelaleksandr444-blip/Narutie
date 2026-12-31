@@ -107,6 +107,10 @@ public final class ServerEvents {
             PlayerEyes.reset(player(ctx.getSource()));
             return 1;
         }));
+        root.then(Commands.literal("moon").executes(ctx -> {
+            MoonAwakening.set(player(ctx.getSource()), MoonAwakening.NEEDED);
+            return 1;
+        }));
         root.then(Commands.literal("stage").then(Commands.argument("n", IntegerArgumentType.integer(1, 8))
                 .executes(ctx -> {
                     Kokugan.setStage(player(ctx.getSource()), IntegerArgumentType.getInteger(ctx, "n"));

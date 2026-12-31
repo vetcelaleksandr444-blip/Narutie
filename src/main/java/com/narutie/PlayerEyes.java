@@ -112,6 +112,7 @@ public final class PlayerEyes {
         data(p).remove("narutieMaxStage");
         data(p).remove("narutieKills");
         data(p).remove("narutiePocket");
+        data(p).remove("narutieVillagers");
         sync(p);
     }
 
@@ -151,6 +152,7 @@ public final class PlayerEyes {
         Eye eye = current(p);
         for (int i = 0; i < Eye.SLOTS; i++) left[i] = (int) Math.max(0, s.readyAt[eye.ordinal() * Eye.SLOTS + i] - now);
         Net.sendSync(p, mask(p), eye.ordinal(), isOn(p), left,
-                Kokugan.stage(p), Kokugan.maxStage(p), Kokugan.pocketSize(p));
+                Kokugan.stage(p), Kokugan.maxStage(p), Kokugan.pocketSize(p),
+                MoonAwakening.kills(p));
     }
 }

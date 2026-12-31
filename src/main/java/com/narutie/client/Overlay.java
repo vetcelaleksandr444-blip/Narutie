@@ -3,6 +3,7 @@ package com.narutie.client;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.math.Axis;
 import com.narutie.Eye;
+import com.narutie.MoonAwakening;
 import com.narutie.Narutie;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -100,9 +101,12 @@ public final class Overlay {
                     eye.skills[i], ClientState.cooldowns[i], y + 4 + i * 11);
         }
         if (eye == Eye.TENSEIGAN) {
-            line(g, font, "⇧X", "Падение Луны", ClientState.cooldowns[Eye.SLOT_MOONFALL], y + 108);
+            line(g, font, "⇧X", ClientState.villagers >= MoonAwakening.NEEDED ? "Пробуждённая Луна" : "Падение Луны", ClientState.cooldowns[Eye.SLOT_MOONFALL], y + 108);
             line(g, font, "⇧V", "Восстановление", ClientState.cooldowns[Eye.SLOT_RESTORE], y + 119);
             line(g, font, "⇧I", "Марионетки", ClientState.cooldowns[Eye.SLOT_PUPPETS], y + 130);
+            if (ClientState.villagers < MoonAwakening.NEEDED) {
+                g.drawString(font, "Жители: " + ClientState.villagers + "/" + MoonAwakening.NEEDED, 4, y + 143, eye.color);
+            }
         }
     }
 

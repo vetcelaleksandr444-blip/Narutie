@@ -44,6 +44,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Narutie.CUBE.get(), CubeRenderer::new);
+        event.registerEntityRenderer(Narutie.MOON.get(), MoonRenderer::new);
     }
 
     @SubscribeEvent

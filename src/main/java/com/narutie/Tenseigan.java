@@ -101,6 +101,10 @@ public final class Tenseigan {
 
     // Shift+X: управление луной - призывает ночь и роняет огромный осколок
     private static void moonfall(ServerPlayer p) {
+        if (MoonAwakening.awakened(p)) {
+            awakenedMoon(p);
+            return;
+        }
         ServerLevel level = p.serverLevel();
         if (level.dimension() == Level.OVERWORLD) {
             level.setDayTime(level.getDayTime() / 24000 * 24000 + 18000);
@@ -119,6 +123,23 @@ public final class Tenseigan {
             }
             return true;
         });
+    }
+
+    // после 50 жителей: вместо осколков падает целая луна
+    private static void awakenedMoon(ServerPlayer p) {
+        ServerLevel level = p.serverLevel();
+        if (level.dimension() == Level.OVERWORLD) {
+            level.setDayTime(level.getDayTime() / 24000 * 24000 + 18000);
+        }
+        Vec3 target = Util.lookPoint(p, 128);
+        MoonEntity moon = Narutie.MOON.get().create(level);
+        if (moon == null) return;
+        moon.setup(p, target.y);
+        moon.setPos(target.x, target.y + 70, target.z);
+        level.addFreshEntity(moon);
+        Util.sound(p, "meteor", 4.0F, 0.4F);
+        Util.sound(p, "awaken", 2.0F, 0.6F);
+        p.displayClientMessage(Component.literal("ЛУНА ПАДАЕТ!"), true);
     }
 
     private static void meteor(ServerPlayer p, Vec3 target, float power, float damage) {

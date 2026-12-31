@@ -17,13 +17,13 @@ public final class Net {
     private Net() {}
 
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(Narutie.ID, "main"), () -> "2", "2"::equals, "2"::equals);
+            new ResourceLocation(Narutie.ID, "main"), () -> "3", "3"::equals, "3"::equals);
 
     /** Клиент -> сервер: использовать скилл 0..8. */
     public record Skill(int index, boolean shift) {}
     /** Клиент -> сервер: -1 вкл/выкл, иначе выбрать глаз. */
     public record Select(int eye) {}
-    public record Sync(int mask, int eye, boolean on, int[] cooldowns, int stage, int maxStage, int pocket) {}
+    public record Sync(int mask, int eye, boolean on, int[] cooldowns, int stage, int maxStage, int pocket, int villagers) {}
     public record Micro(java.util.UUID player, boolean on) {}
     public record Zoom() {}
     public record Activate(int eye) {}
@@ -49,8 +49,9 @@ public final class Net {
                     b.writeVarInt(m.stage());
                     b.writeVarInt(m.maxStage());
                     b.writeVarInt(m.pocket());
+                    b.writeVarInt(m.villagers());
                 },
-                (FriendlyByteBuf b) -> new Sync(b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readVarIntArray(), b.readVarInt(), b.readVarInt(), b.readVarInt()),
+                (FriendlyByteBuf b) -> new Sync(b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readVarIntArray(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readVarInt()),
                 (m, ctx) -> {
                     ctx.get().enqueueWork(() ->
                             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientState.sync(m)));
@@ -111,8 +112,8 @@ public final class Net {
     }
 
     public static void sendSync(ServerPlayer p, int mask, int eye, boolean on, int[] cooldowns,
-                                int stage, int maxStage, int pocket) {
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Sync(mask, eye, on, cooldowns, stage, maxStage, pocket));
+                                int stage, int maxStage, int pocket, int villagers) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> p), new Sync(mask, eye, on, cooldowns, stage, maxStage, pocket, villagers));
     }
 
     public static void sendActivate(ServerPlayer p, Eye eye) {

@@ -16,7 +16,7 @@ public final class ClientState {
     public static int animation;
     public static Eye animationEye = Eye.TENSEIGAN;
 
-    public static int stage = 1, maxStage = 1, pocket;
+    public static int stage = 1, maxStage = 1, pocket, villagers;
     public static int zoom;
 
     public static void micro(Net.Micro m) {
@@ -31,6 +31,7 @@ public final class ClientState {
         stage = m.stage();
         maxStage = m.maxStage();
         pocket = m.pocket();
+        villagers = m.villagers();
         mask = m.mask();
         eye = Eye.byOrdinal(m.eye());
         on = m.on();

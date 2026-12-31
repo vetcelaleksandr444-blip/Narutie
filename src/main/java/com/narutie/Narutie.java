@@ -39,6 +39,11 @@ public class Narutie {
             () -> EntityType.Builder.<CubeEntity>of(CubeEntity::new, MobCategory.MISC)
                     .sized(1F, 1F).clientTrackingRange(10).updateInterval(1).noSave().build("daikoku_cube"));
 
+    public static final RegistryObject<EntityType<MoonEntity>> MOON = ENTITIES.register("moon",
+            () -> EntityType.Builder.<MoonEntity>of(MoonEntity::new, MobCategory.MISC)
+                    .sized(MoonEntity.SIZE, MoonEntity.SIZE).clientTrackingRange(16).updateInterval(1)
+                    .noSave().build("moon"));
+
     static {
         for (String name : new String[]{"tensei_activate", "ketsu_activate", "awaken", "pull", "push", "meteor",
                 "impact", "chakra", "orbs", "sword", "ring", "cage", "sense", "restore", "puppet", "bullet",
