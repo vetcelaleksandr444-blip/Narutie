@@ -262,5 +262,47 @@
     "sounds": [
       "narutie:blood_storm"
     ]
+  },
+  "hawk_activate": {
+    "category": "player",
+    "sounds": [
+      "narutie:hawk_activate"
+    ]
+  },
+  "hawk_dodge": {
+    "category": "player",
+    "sounds": [
+      "narutie:hawk_dodge"
+    ]
+  },
+  "hawk_mark": {
+    "category": "player",
+    "sounds": [
+      "narutie:hawk_mark"
+    ]
+  },
+  "hawk_shot": {
+    "category": "player",
+    "sounds": [
+      "narutie:hawk_shot"
+    ]
+  },
+  "hawk_dash": {
+    "category": "player",
+    "sounds": [
+      "narutie:hawk_dash"
+    ]
+  },
+  "hawk_ult": {
+    "category": "player",
+    "sounds": [
+      "narutie:hawk_ult"
+    ]
+  },
+  "hawk_reset": {
+    "category": "player",
+    "sounds": [
+      "narutie:hawk_reset"
+    ]
   }
 }

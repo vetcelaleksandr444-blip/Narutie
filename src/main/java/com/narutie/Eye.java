@@ -17,12 +17,16 @@ public enum Eye {
     DESTRUCTION("destruction", "Глаза разрушения", 0xE0102A,
             new String[]{"Взгляд разрушения", "Магический сон", "Разрушение заклинаний", "Поле разрушения",
                     "Разрушение материи", "Смена формы", "Сокрушение оружия", "Стирание причинности", "Апокалипсис"},
-            new int[]{2, 12, 8, 2, 6, 1, 15, 30, 60});
+            new int[]{2, 12, 8, 2, 6, 1, 15, 30, 60}),
+    HAWK("hawk", "Ястребиный глаз", 0xFFB020,
+            new String[]{"", "Прямой выстрел", "Рывок", "Досье цели", "Ульта", "Зум", "",
+                    "Уклонение", "Взор ястреба"},
+            new int[]{0, 15, 6, 0, 60, 0, 0, 25, 15});
 
     public static final int SKILLS = 9;
     /** Вторые скиллы Тенсейгана на Shift: слоты 9, 10, 11. */
     public static final int SLOT_MOONFALL = 9, SLOT_RESTORE = 10, SLOT_PUPPETS = 11;
-    public static final int SLOTS = 12;
+    public static final int SLOTS = 13;
 
     public final String id;
     public final String title;
@@ -43,6 +47,10 @@ public enum Eye {
     }
 
     public int cooldownTicks(int slot) {
+        if (this == HAWK && slot >= SKILLS) {
+            // Shift+U, Shift+I, Shift+Z, Shift+V
+            return new int[]{45, 40, 30, 180}[slot - SKILLS] * 20;
+        }
         if (slot == SLOT_MOONFALL) return 60 * 20;
         if (slot == SLOT_RESTORE) return 10 * 20;
         if (slot == SLOT_PUPPETS) return 45 * 20;

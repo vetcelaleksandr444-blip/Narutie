@@ -1,5 +1,6 @@
 package com.narutie;
 
+import com.narutie.hawkseye.HawkEye;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -25,6 +26,8 @@ public final class Skills {
             slot = Eye.SLOT_MOONFALL;                     // Shift+X: буря драконов
         }
 
+        if (eye == Eye.HAWK) slot = HawkEye.shiftSlot(key, shift);
+
         PlayerEyes.State state = PlayerEyes.state(p);
         int index = eye.ordinal() * Eye.SLOTS + slot;
         long now = p.server.getTickCount();
@@ -35,6 +38,7 @@ public final class Skills {
             case KETSURYUGAN -> Ketsuryugan.use(p, slot);
             case KOKUGAN -> Kokugan.use(p, slot);
             case DESTRUCTION -> Destruction.use(p, slot);
+            case HAWK -> HawkEye.use(p, slot);
         };
         if (used) {
             int cooldown = eye.cooldownTicks(slot);

@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 import com.narutie.Eye;
 import com.narutie.MoonAwakening;
 import com.narutie.Narutie;
+import com.narutie.hawkseye.client.HawkClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -41,7 +42,10 @@ public final class Overlay {
     public static void render(ForgeGui gui, GuiGraphics g, float partial, int width, int height) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.hideGui || mc.player == null) return;
-        if (ClientState.on && !mc.options.renderDebug) skills(g, mc.font, height);
+        if (ClientState.on && !mc.options.renderDebug) {
+            skills(g, mc.font, height);
+            if (ClientState.eye == Eye.HAWK) HawkClient.overlay(g, mc.font, width, height, height / 2 - 70);
+        }
         if (ClientState.animation > 0) activation(g, mc.font, partial, width, height);
     }
 

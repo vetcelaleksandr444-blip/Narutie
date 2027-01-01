@@ -17,11 +17,11 @@ public final class Net {
     private Net() {}
 
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
-            new ResourceLocation(Narutie.ID, "main"), () -> "4", "4"::equals, "4"::equals);
+            new ResourceLocation(Narutie.ID, "main"), () -> "5", "5"::equals, "5"::equals);
 
     /** Клиент -> сервер: использовать скилл 0..8. */
     public record Skill(int index, boolean shift) {}
-    /** Клиент -> сервер: -1 вкл/выкл, иначе выбрать глаз. */
+    /** Клиент -> сервер: -1 вкл/выкл, -2 клавиша Y (Ястреб), иначе выбрать глаз. */
     public record Select(int eye) {}
     public record Sync(int mask, int eye, boolean on, int[] cooldowns, int stage, int maxStage, int pocket, int villagers) {}
     public record Micro(java.util.UUID player, boolean on) {}
@@ -37,7 +37,8 @@ public final class Net {
                 (m, b) -> b.writeByte(m.eye()),
                 b -> new Select(b.readByte()),
                 (m, ctx) -> onServer(ctx, p -> {
-                    if (m.eye() < 0) PlayerEyes.toggle(p);
+                    if (m.eye() == -2) com.narutie.hawkseye.HawkEye.toggle(p);
+                    else if (m.eye() < 0) PlayerEyes.toggle(p);
                     else PlayerEyes.activate(p, Eye.byOrdinal(m.eye()));
                 }));
         CHANNEL.registerMessage(2, Sync.class,

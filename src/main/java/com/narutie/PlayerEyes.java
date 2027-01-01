@@ -77,6 +77,7 @@ public final class PlayerEyes {
             case KETSURYUGAN -> "ketsu_activate";
             case KOKUGAN -> "koku_activate";
             case DESTRUCTION -> "dest_activate";
+            case HAWK -> "hawk_activate";
         }, 1.0F, 1.0F);
         Util.particles(p.serverLevel(), new DustParticleOptions(Util.rgb(eye.color), 1.5F),
                 p.position().add(0, 1.5, 0), 60, 0.6, 0.6, 0.6, 0.1);

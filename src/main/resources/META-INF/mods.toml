@@ -4,10 +4,10 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="narutie"
-version="1.3.0"
+version="1.4.0"
 displayName="Narutie"
 logoFile="logo.png"
-description="Тенсейган, Кэцурюган, Кокуган и Глаза разрушения в Minecraft"
+description="Тенсейган, Кэцурюган, Кокуган Глаза разрушения и Ястребиный глаз в Minecraft"
 
 [[dependencies.narutie]]
 modId="forge"

@@ -61,6 +61,7 @@ public class AwakenItem extends Item {
             case KETSURYUGAN -> "На грани смерти пробуждает Кэцурюган";
             case KOKUGAN -> "Печать кармы: пробуждает Кокуган";
             case DESTRUCTION -> "Пробуждает Волшебные глаза разрушения";
+            case HAWK -> "Пробуждает Ястребиный глаз";
         }).withStyle(ChatFormatting.GRAY));
     }
 }

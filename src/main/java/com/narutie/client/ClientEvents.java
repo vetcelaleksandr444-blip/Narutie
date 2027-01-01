@@ -4,6 +4,7 @@ import com.narutie.Eye;
 import com.narutie.Micro;
 import com.narutie.Narutie;
 import com.narutie.Net;
+import com.narutie.hawkseye.client.HawkClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -36,7 +37,7 @@ public final class ClientEvents {
         }
         for (int i = 0; i < Eye.SKILLS; i++) {
             while (ClientSetup.SKILL_KEYS[i].consumeClick()) {
-                Net.toServer(new Net.Skill(i, Screen.hasShiftDown()));
+                if (!HawkClient.handleLocal(i)) Net.toServer(new Net.Skill(i, Screen.hasShiftDown()));
             }
         }
     }
