@@ -3,13 +3,21 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-      - run: sh ./gradlew build --no-daemon
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('build.gradle', 'settings.gradle') }}
+          restore-keys: gradle-
+      - run: sh ./gradlew build --no-daemon --info --console=plain
       - uses: actions/upload-artifact@v4
         with:
           name: Narutie-mod

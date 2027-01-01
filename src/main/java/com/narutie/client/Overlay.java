@@ -26,9 +26,10 @@ public final class Overlay {
             int form = ClientState.eye == Eye.DESTRUCTION ? Math.max(1, Math.min(4, stage)) : 1;
             return new ResourceLocation(Narutie.ID, "textures/gui/destruction_" + form + ".png");
         }
-        return eye == Eye.KOKUGAN
-                ? new ResourceLocation(Narutie.ID, "textures/gui/kokugan_" + Math.max(1, Math.min(8, stage)) + ".png")
-                : texture(eye);
+        if (eye != Eye.KOKUGAN) return texture(eye);
+        // стадия принадлежит Кокугану, только пока он выбран (у Глаз разрушения там номер формы)
+        int shown = ClientState.eye == Eye.KOKUGAN ? Math.max(1, Math.min(8, stage)) : 8;
+        return new ResourceLocation(Narutie.ID, "textures/gui/kokugan_" + shown + ".png");
     }
 
     static void drawEye(GuiGraphics g, Eye eye, int cx, int cy, int size, float angle) {
