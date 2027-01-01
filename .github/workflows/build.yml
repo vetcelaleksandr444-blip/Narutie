@@ -3,21 +3,38 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-${{ hashFiles('build.gradle', 'settings.gradle') }}
+          key: gradle-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: gradle-
-      - run: sh ./gradlew build --no-daemon --info --console=plain
+      # Сервер Forge иногда отдаёт часть файлов через раз: повторяем, скачанное остаётся в кеше
+      - name: Build
+        shell: bash
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if sh ./gradlew build --no-daemon --console=plain 2>&1 | tee build.log; then exit 0; fi
+            if grep -q "compileJava FAILED" build.log; then exit 1; fi
+            echo "Attempt $attempt failed, retrying in 90 seconds"
+            sleep 90
+          done
+          exit 1
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         with:
           name: Narutie-mod
